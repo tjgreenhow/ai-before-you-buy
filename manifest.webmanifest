@@ -1,0 +1,10 @@
+{
+  "name": "Why Pay? \u2014 Discover what AI can do",
+  "short_name": "Why Pay?",
+  "description": "Discover things you can do with ChatGPT instead of paying someone else.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f7f6",
+  "theme_color": "#172c3b",
+  "icons": []
+}

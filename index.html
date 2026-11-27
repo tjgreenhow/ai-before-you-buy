@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172c3b">
+  <meta name="description" content="Discover useful things you can do with ChatGPT instead of paying someone else.">
+  <title>Why Pay? — Discover what AI can do</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <style>
+    :root{--navy:#172c3b;--green:#36866a;--mint:#dff1e8;--ink:#18232c;--muted:#65727c;--paper:#f5f7f6;--line:#e2e8e5}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+    header{background:var(--navy);color:white;padding:28px 20px 30px}.wrap{max-width:1040px;margin:auto}
+    .brand{font-weight:900;letter-spacing:-1.5px;font-size:26px}.brand span{color:#a8dcc2}
+    .hero{padding:26px 0 10px}.hero h1{font-size:clamp(30px,6vw,48px);line-height:1.06;letter-spacing:-1.5px;max-width:700px;margin:0 0 12px}
+    .hero p{color:#d6e2e9;max-width:600px;margin:0 0 22px}
+    .search{width:100%;max-width:650px;border:0;border-radius:12px;padding:15px 16px;font:inherit;font-size:16px}
+    main{padding:24px 18px 50px}.toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:18px}
+    select,button{font:inherit}select{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:white}
+    .count{color:var(--muted);font-size:14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}
+    .item{border:1px solid var(--line);border-radius:14px;background:white;padding:16px;text-align:left;cursor:pointer;min-height:158px;display:flex;flex-direction:column;gap:8px;transition:.15s}
+    .item:hover{border-color:var(--green);transform:translateY(-2px)}.tag{font-size:11px;font-weight:750;color:#21664c;background:var(--mint);border-radius:20px;padding:4px 8px;display:inline-block;width:max-content}
+    .item h3{margin:2px 0 0;font-size:18px}.item p{margin:0;color:var(--muted);font-size:13px}.cost{margin-top:auto;color:#21664c;font-size:13px;font-weight:700}
+    .panel{margin-top:22px;background:white;border:1px solid var(--line);border-radius:16px;padding:20px;display:none}
+    .panel.open{display:block}.panel h2{margin:0 0 8px}.panel .sub{color:var(--muted);margin:0 0 16px}
+    .meta{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.pill{background:#f0f3f2;border-radius:8px;padding:7px 10px;font-size:13px}
+    ol{padding-left:22px}li{margin:7px 0}.prompt{background:#f4f7f5;border:1px solid var(--line);padding:15px;border-radius:12px;white-space:pre-wrap;font-size:14px}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.btn{border:0;border-radius:10px;padding:11px 15px;background:var(--green);color:white;font-weight:700;cursor:pointer}.btn.secondary{background:#eaf0ed;color:var(--ink)}
+    footer{background:var(--navy);color:#d6e2e9;padding:22px 18px;font-size:12px}footer p{max-width:1040px;margin:auto}
+    .empty{padding:28px;text-align:center;color:var(--muted);background:white;border-radius:14px}
+    @media(min-width:700px){header{padding-left:28px;padding-right:28px}main{padding-left:28px;padding-right:28px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">WHY PAY<span>?</span></div>
+    <section class="hero">
+      <h1>There might be a smarter way to spend your money.</h1>
+      <p>Discover things you can do with ChatGPT instead of paying someone else. Browse ideas, understand the steps and copy a ready-made prompt.</p>
+      <input class="search" id="search" type="search" placeholder="What would you normally pay for?">
+    </section>
+  </div>
+</header>
+<main class="wrap">
+  <div class="toolbar">
+    <select id="category" aria-label="Filter by category">
+      <option>All categories</option><option>Legal</option><option>Career</option><option>Business</option><option>Creative</option><option>Travel</option><option>Home</option><option>Lifestyle</option>
+    </select>
+    <span class="count" id="count"></span>
+  </div>
+  <section class="grid" id="grid"></section>
+  <section class="panel" id="detail" aria-live="polite"></section>
+</main>
+<footer><p>Why Pay? is an independent discovery project, not an official OpenAI product or endorsement. Prices are indicative examples, not quotes. ChatGPT features and usage limits vary by plan and region. Important legal, financial, medical and other professional work may require qualified human review.</p></footer>
+<script>
+const entries = [
+{id:"will",name:"Write a will",category:"Legal",cost:"£150–£500+",access:"Free-friendly",difficulty:"Moderate",description:"Prepare a draft will based on your wishes, assets, beneficiaries and executors.",steps:["Explain your family and financial circumstances.","Set out who should inherit your estate.","Identify executors and guardians if relevant.","Have the draft checked and follow the signing rules for your jurisdiction."],prompt:"Help me prepare a draft will for England and Wales. Ask me one question at a time about my family, assets, beneficiaries, executors, guardianship wishes and specific gifts. Explain anything I need to consider. Produce a structured draft for review by a qualified solicitor. Do not assume that the draft is legally valid."},
+{id:"cv",name:"Write a professional CV",category:"Career",cost:"£50–£200",access:"Free-friendly",difficulty:"Easy",description:"Turn your employment history into a professional, targeted CV.",steps:["Provide your existing CV or employment history.","Choose the role you are targeting.","Ask for a rewritten CV and professional profile.","Check every qualification, date and achievement."],prompt:"Act as an expert CV writer. Help me create a professional, compelling CV tailored to my target job. Ask me for my experience, achievements, qualifications and the job description. Use measurable achievements where supported by my information. Never invent experience or qualifications."},
+{id:"cover",name:"Write a covering letter",category:"Career",cost:"£30–£100",access:"Free-friendly",difficulty:"Easy",description:"Create a tailored application letter that connects your experience to a vacancy.",steps:["Paste the job description.","Provide your CV.","Ask for a tailored covering letter.","Check that all claims are accurate."],prompt:"Write a persuasive and professional covering letter using my CV and the job description I provide. Match my genuine experience to the role requirements. Avoid generic language and never invent achievements."},
+{id:"business",name:"Create a business plan",category:"Business",cost:"£300–£2,000+",access:"Free-friendly",difficulty:"Moderate",description:"Develop a business concept, market proposition, operating model and financial assumptions.",steps:["Describe your business idea.","Define your customers and competitors.","Develop a pricing and marketing strategy.","Build financial projections and test assumptions."],prompt:"Act as a business planning consultant. Help me develop a comprehensive business plan. Ask me about my idea, customers, location, pricing, competitors, costs and objectives. Include an executive summary, market analysis, operating plan, marketing strategy, risks and financial forecast assumptions. Clearly identify estimates and unknowns."},
+{id:"logo",name:"Develop a logo concept",category:"Creative",cost:"£50–£500+",access:"Image access varies by plan",difficulty:"Easy",description:"Develop branding concepts and generate visual directions for a new business.",steps:["Describe your business and target audience.","Choose your preferred visual style.","Ask for several logo concepts.","Generate and refine images where image generation is available."],prompt:"Act as a professional brand designer. Create three distinctive logo concepts for my business. First ask about the business name, industry, audience, brand personality and preferred colours. Explain the thinking behind each concept and provide a detailed image-generation brief."},
+{id:"holiday",name:"Plan a holiday",category:"Travel",cost:"£50–£250+",access:"Free-friendly",difficulty:"Easy",description:"Create an itinerary, research destinations and develop a realistic holiday budget.",steps:["Give your dates, destination and budget.","Explain who is travelling and their interests.","Build a daily itinerary.","Check current prices, availability and travel requirements."],prompt:"Act as an experienced travel planner. Create a detailed holiday itinerary for me. Ask about my dates, budget, departure airport, travellers, interests and preferred pace. Include transport, accommodation areas, activities, daily timings and a realistic budget. Identify anything that needs checking against current information."},
+{id:"garden",name:"Design a garden",category:"Home",cost:"£100–£500+",access:"Free-friendly",difficulty:"Moderate",description:"Create a garden layout, planting scheme and seasonal maintenance plan.",steps:["Upload photographs and dimensions.","Explain sunlight, soil and maintenance preferences.","Request a planting and layout plan.","Check plant suitability for your local conditions."],prompt:"Act as a garden designer. Help me redesign my garden using the photographs and dimensions I provide. Ask about sunlight, soil, budget, pets and preferred style. Suggest a layout, suitable plants, planting positions and a seasonal maintenance schedule."},
+{id:"interior",name:"Redesign a room",category:"Home",cost:"£100–£1,000+",access:"Free-friendly",difficulty:"Easy",description:"Explore interior design styles, colour schemes, furniture layouts and visual concepts.",steps:["Upload a photo of your room.","Explain your preferred style and budget.","Request alternative designs.","Create a shopping list and compare products."],prompt:"Act as an interior designer. Analyse the room photograph I upload. Suggest three different design approaches, including colours, furniture placement, lighting and accessories. Keep my existing structural features unless I ask you to change them. Work within my stated budget."},
+{id:"meal",name:"Create a meal plan",category:"Lifestyle",cost:"£30–£100",access:"Free-friendly",difficulty:"Easy",description:"Build a weekly meal plan and shopping list around your budget and preferences.",steps:["Specify the number of people.","Set a weekly food budget.","Explain dietary preferences and dislikes.","Generate meals, recipes and a consolidated shopping list."],prompt:"Create a seven-day meal plan for my household. Ask about the number of people, budget, dietary requirements, dislikes and cooking time. Include breakfast, lunch and dinner, practical recipes, quantities and one consolidated shopping list."},
+{id:"presentation",name:"Create a presentation",category:"Business",cost:"£50–£500+",access:"Free-friendly; advanced tools vary",difficulty:"Easy",description:"Develop a polished presentation with a narrative, slide structure and speaker notes.",steps:["Explain the audience and objective.","Provide your source material.","Ask for a slide-by-slide narrative.","Create and review the presentation."],prompt:"Act as an expert presentation consultant. Create a professional presentation for my audience and objective. Develop a compelling storyline, slide titles, concise content, visual suggestions and speaker notes. Make it clear, engaging and suitable for a professional audience."},
+{id:"complaint",name:"Write a formal complaint",category:"Legal",cost:"£50–£250+",access:"Free-friendly",difficulty:"Easy",description:"Prepare a structured complaint, evidence summary and proposed resolution.",steps:["Explain what happened and when.","Provide relevant correspondence and evidence.","Set out the outcome you want.","Check the facts and submit to the correct organisation."],prompt:"Act as a professional complaints adviser. Help me write a firm, clear and evidence-based complaint. Ask me for the chronology, relevant documents, impact and desired resolution. Identify any relevant consumer rights or regulatory issues that need checking. Do not invent legal provisions."},
+{id:"spreadsheet",name:"Build a spreadsheet",category:"Business",cost:"£50–£300+",access:"Free-friendly",difficulty:"Moderate",description:"Create budgets, trackers, formulas, forecasts and spreadsheet templates.",steps:["Explain the problem the spreadsheet should solve.","Specify your inputs and desired outputs.","Ask for formulas and a template.","Test the calculations using sample data."],prompt:"Act as an expert spreadsheet designer. Help me build a spreadsheet for the following purpose. Define the tabs, columns, formulas, validation rules and summary dashboard. Explain the formulas and provide example data so I can test that it works correctly."}
+];
+const grid=document.getElementById('grid'), detail=document.getElementById('detail'), search=document.getElementById('search'), category=document.getElementById('category');
+function render(){
+ const q=search.value.toLowerCase(), c=category.value;
+ const filtered=entries.filter(x=>(c==="All categories"||x.category===c)&&(x.name+" "+x.description+" "+x.category).toLowerCase().includes(q));
+ document.getElementById('count').textContent=filtered.length+" discoveries";
+ grid.innerHTML=filtered.length?filtered.map(x=>`<button class="item" data-id="${x.id}"><span class="tag">${x.access}</span><h3>${x.name}</h3><p>${x.category} · ${x.difficulty}</p><span class="cost">Typical provider cost: ${x.cost}</span></button>`).join(""):'<div class="empty">No matches. Try another search or category.</div>';
+ grid.querySelectorAll('[data-id]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.id)));
+}
+function show(id){
+ const x=entries.find(e=>e.id===id); if(!x)return;
+ detail.classList.add('open');
+ detail.innerHTML=`<h2>${x.name}</h2><p class="sub">${x.description}</p><div class="meta"><span class="pill">Typical provider cost: <b>${x.cost}</b></span><span class="pill">ChatGPT access: <b>${x.access}</b></span><span class="pill">Difficulty: <b>${x.difficulty}</b></span></div><h3>How to do it</h3><ol>${x.steps.map(s=>`<li>${s}</li>`).join('')}</ol><h3>Your ready-made prompt</h3><div class="prompt" id="prompt">${x.prompt}</div><div class="actions"><button class="btn" id="copy">Copy prompt</button><button class="btn secondary" id="close">Close</button></div>`;
+ document.getElementById('copy').onclick=async()=>{try{await navigator.clipboard.writeText(x.prompt);document.getElementById('copy').textContent="Copied!";}catch(e){document.getElementById('copy').textContent="Select and copy the prompt";}};
+ document.getElementById('close').onclick=()=>detail.classList.remove('open');
+ detail.scrollIntoView({behavior:'smooth',block:'start'});
+}
+search.addEventListener('input',render);category.addEventListener('change',render);render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body>
+</html>
